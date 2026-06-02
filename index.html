@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Um jogo da velha (Tic-Tac-Toe) premium, ultra-moderno e altamente personalizado com inteligência artificial inteligente, efeitos sonoros sintetizados e design neon com glassmorphism.">
+    <title>Jogo da Velha Premium</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Canvas de partículas para efeitos de vitória -->
+    <canvas id="particleCanvas"></canvas>
+
+    <div class="app-container">
+        <!-- Cabeçalho -->
+        <header>
+            <div class="logo">
+                <span class="logo-tic">TIC</span>
+                <span class="logo-tac">TAC</span>
+                <span class="logo-toe">TOE</span>
+            </div>
+            <button id="soundToggle" class="icon-btn" aria-label="Alternar som" title="Alternar som">
+                <i class="fas fa-volume-up"></i>
+            </button>
+        </header>
+
+        <main class="main-content">
+            <!-- TELA DE CONFIGURAÇÃO INICIAL -->
+            <section id="setupScreen" class="card fade-in">
+                <h2>Configurações do Jogo</h2>
+                
+                <div class="config-group">
+                    <label>Modo de Jogo</label>
+                    <div class="mode-selector">
+                        <button id="modePvp" class="selector-btn active" data-mode="pvp">
+                            <i class="fas fa-users"></i>
+                            <span>2 Jogadores</span>
+                        </button>
+                        <button id="modePve" class="selector-btn" data-mode="pve">
+                            <i class="fas fa-robot"></i>
+                            <span>Contra IA</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="aiDifficultyGroup" class="config-group hidden fade-in">
+                    <label>Dificuldade da IA</label>
+                    <div class="difficulty-selector">
+                        <button class="diff-btn active" data-diff="easy">Fácil</button>
+                        <button class="diff-btn" data-diff="medium">Média</button>
+                        <button class="diff-btn" data-diff="impossible">Impossível</button>
+                    </div>
+                </div>
+
+                <div class="config-group">
+                    <label>Escolha o seu Símbolo</label>
+                    <div class="symbol-selector">
+                        <button id="selectX" class="symbol-btn active" data-symbol="X">
+                            <span class="symbol-x">X</span>
+                            <span class="sub-label">Começa</span>
+                        </button>
+                        <button id="selectO" class="symbol-btn" data-symbol="O">
+                            <span class="symbol-o">O</span>
+                            <span class="sub-label">Segundo</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button id="startGameBtn" class="primary-btn">
+                    <span>Iniciar Partida</span>
+                    <i class="fas fa-play"></i>
+                </button>
+            </section>
+
+            <!-- TELA DO JOGO EM SI -->
+            <section id="gameScreen" class="hidden">
+                <!-- Placar -->
+                <div class="scoreboard-container fade-in">
+                    <div class="score-card player-x-score">
+                        <span class="score-label" id="scoreLabelX">Jogador 1 (X)</span>
+                        <span class="score-value" id="scoreX">0</span>
+                    </div>
+                    <div class="score-card ties-score">
+                        <span class="score-label">Empates</span>
+                        <span class="score-value" id="scoreTies">0</span>
+                    </div>
+                    <div class="score-card player-o-score">
+                        <span class="score-label" id="scoreLabelO">Jogador 2 (O)</span>
+                        <span class="score-value" id="scoreO">0</span>
+                    </div>
+                </div>
+
+                <!-- Indicador de Turno -->
+                <div class="turn-indicator-bar fade-in">
+                    <span id="turnText">Turno de X</span>
+                    <div class="turn-progress">
+                        <div id="turnProgressBar" class="turn-progress-fill is-x"></div>
+                    </div>
+                </div>
+
+                <!-- Grade do Jogo da Velha -->
+                <div class="game-grid-container fade-in">
+                    <div id="board" class="game-grid">
+                        <button class="cell" data-index="0" aria-label="Célula 1"></button>
+                        <button class="cell" data-index="1" aria-label="Célula 2"></button>
+                        <button class="cell" data-index="2" aria-label="Célula 3"></button>
+                        <button class="cell" data-index="3" aria-label="Célula 4"></button>
+                        <button class="cell" data-index="4" aria-label="Célula 5"></button>
+                        <button class="cell" data-index="5" aria-label="Célula 6"></button>
+                        <button class="cell" data-index="6" aria-label="Célula 7"></button>
+                        <button class="cell" data-index="7" aria-label="Célula 8"></button>
+                        <button class="cell" data-index="8" aria-label="Célula 9"></button>
+                        <div id="winLine" class="win-line"></div>
+                    </div>
+                </div>
+
+                <!-- Botões de Ação do Jogo -->
+                <div class="action-buttons-container fade-in">
+                    <button id="resetBoardBtn" class="sec-btn" title="Recomeçar esta rodada">
+                        <i class="fas fa-undo"></i>
+                        <span>Recomeçar</span>
+                    </button>
+                    <button id="resetScoreBtn" class="sec-btn" title="Resetar placar e histórico">
+                        <i class="fas fa-trash-alt"></i>
+                        <span>Resetar Placar</span>
+                    </button>
+                    <button id="backToSetupBtn" class="sec-btn" title="Mudar configurações ou modo">
+                        <i class="fas fa-cog"></i>
+                        <span>Configurações</span>
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Histórico e Estatísticas Curtas -->
+        <footer class="game-footer">
+            <p>Desenvolvido com <i class="fas fa-heart" style="color: var(--color-o);"></i> por Fabio de Souza Lima</p>
+        </footer>
+    </div>
+
+    <!-- OVERLAY DE FIM DE JOGO -->
+    <div id="gameOverOverlay" class="overlay hidden">
+        <div class="overlay-content card scale-up">
+            <div class="result-icon-container" id="resultIcon">
+                <!-- Ícone ou Símbolo do Vencedor será inserido aqui pelo JS -->
+            </div>
+            <h2 id="resultTitle">Vitória!</h2>
+            <p id="resultSubtitle">O jogador X dominou o tabuleiro nesta rodada!</p>
+            
+            <div class="overlay-actions">
+                <button id="playAgainBtn" class="primary-btn">
+                    <span>Jogar Novamente</span>
+                    <i class="fas fa-redo"></i>
+                </button>
+                <button id="overlaySetupBtn" class="sec-btn">
+                    <i class="fas fa-cog"></i>
+                    <span>Menu Inicial</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

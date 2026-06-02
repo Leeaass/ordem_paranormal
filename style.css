@@ -1,0 +1,725 @@
+/* ==========================================================================
+   RESET & VARIÁVEIS DE SISTEMA (DESIGN SYSTEM)
+   ========================================================================== */
+:root {
+    /* Paleta de Cores Escuras e Futuristas */
+    --bg-main: #0a0b10;
+    --bg-grad-1: #0f111a;
+    --bg-grad-2: #050609;
+    --card-bg: rgba(20, 22, 37, 0.45);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --card-border-glow: rgba(255, 255, 255, 0.15);
+    
+    /* Cores dos Símbolos e Efeitos Neon */
+    --color-x: #00f2fe; /* Ciano Neon */
+    --color-x-rgb: 0, 242, 254;
+    --color-x-grad: linear-gradient(135deg, #00f2fe 0%, #4facfe 100%);
+    
+    --color-o: #ff2e93; /* Rosa/Pink Neon */
+    --color-o-rgb: 255, 46, 147;
+    --color-o-grad: linear-gradient(135deg, #ff2e93 0%, #ff8e53 100%);
+    
+    --color-tie: #f5af19; /* Laranja/Ouro */
+    --color-tie-rgb: 245, 175, 25;
+    
+    /* Neutros Premium */
+    --text-primary: #f1f3f9;
+    --text-secondary: #9099a8;
+    --text-muted: #5e6675;
+    --white: #ffffff;
+    
+    /* Sombras e Efeitos de Brilho */
+    --neon-shadow-x: 0 0 15px rgba(var(--color-x-rgb), 0.5), 0 0 30px rgba(var(--color-x-rgb), 0.2);
+    --neon-shadow-o: 0 0 15px rgba(var(--color-o-rgb), 0.5), 0 0 30px rgba(var(--color-o-rgb), 0.2);
+    --neon-shadow-btn: 0 4px 20px rgba(0, 242, 254, 0.25);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    
+    /* Tipografia */
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+    
+    /* Transições */
+    --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background: radial-gradient(circle at 50% 50%, var(--bg-grad-1) 0%, var(--bg-grad-2) 100%);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background Animated Glows */
+body::before, body::after {
+    content: '';
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: 0;
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+body::before {
+    background: var(--color-x);
+    top: 15%;
+    left: 10%;
+    animation: pulseGlow 8s infinite alternate ease-in-out;
+}
+
+body::after {
+    background: var(--color-o);
+    bottom: 15%;
+    right: 10%;
+    animation: pulseGlow 10s infinite alternate-reverse ease-in-out;
+}
+
+@keyframes pulseGlow {
+    0% { transform: scale(1) translate(0, 0); opacity: 0.12; }
+    100% { transform: scale(1.3) translate(30px, -30px); opacity: 0.22; }
+}
+
+/* Canvas para Partículas */
+#particleCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 99;
+}
+
+/* ==========================================================================
+   LAYOUT DO CONTAINER PRINCIPAL (GLASSMORPHISM)
+   ========================================================================== */
+.app-container {
+    width: 100%;
+    max-width: 480px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 10;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8px;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    display: flex;
+    gap: 4px;
+}
+
+.logo-tic { color: var(--color-x); text-shadow: 0 0 10px rgba(var(--color-x-rgb), 0.3); }
+.logo-tac { color: var(--text-primary); }
+.logo-toe { color: var(--color-o); text-shadow: 0 0 10px rgba(var(--color-o-rgb), 0.3); }
+
+/* ==========================================================================
+   CARDS & ELEMENTOS DE INTERFACE DE CONFIGURAÇÃO
+   ========================================================================== */
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: var(--glass-shadow);
+    transition: border var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.card:hover {
+    border-color: var(--card-border-glow);
+}
+
+h2 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.4rem;
+    margin-bottom: 24px;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.config-group {
+    margin-bottom: 24px;
+}
+
+.config-group label {
+    display: block;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+/* Seletores Estilo Toggle Neon */
+.mode-selector, .difficulty-selector, .symbol-selector {
+    display: flex;
+    gap: 12px;
+}
+
+.selector-btn, .diff-btn, .symbol-btn {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    padding: 14px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all var(--transition-normal);
+}
+
+.selector-btn i {
+    font-size: 1.3rem;
+}
+
+.selector-btn:hover, .diff-btn:hover, .symbol-btn:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--text-primary);
+    transform: translateY(-2px);
+}
+
+/* Estados Ativos com Cores Neon Diferenciadas */
+.selector-btn.active[data-mode="pvp"] {
+    background: rgba(var(--color-x-rgb), 0.1);
+    border-color: var(--color-x);
+    color: var(--color-x);
+    box-shadow: 0 0 15px rgba(var(--color-x-rgb), 0.15);
+}
+
+.selector-btn.active[data-mode="pve"] {
+    background: rgba(var(--color-o-rgb), 0.1);
+    border-color: var(--color-o);
+    color: var(--color-o);
+    box-shadow: 0 0 15px rgba(var(--color-o-rgb), 0.15);
+}
+
+.diff-btn {
+    padding: 10px;
+    font-size: 0.85rem;
+}
+
+.diff-btn.active {
+    background: var(--text-primary);
+    border-color: var(--text-primary);
+    color: var(--bg-main);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.symbol-btn {
+    padding: 16px;
+}
+
+.symbol-btn span.symbol-x, .symbol-btn span.symbol-o {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.symbol-btn span.symbol-x { color: var(--color-x); }
+.symbol-btn span.symbol-o { color: var(--color-o); }
+
+.symbol-btn .sub-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+}
+
+.symbol-btn.active[data-symbol="X"] {
+    background: rgba(var(--color-x-rgb), 0.08);
+    border-color: var(--color-x);
+    box-shadow: 0 0 15px rgba(var(--color-x-rgb), 0.15);
+}
+
+.symbol-btn.active[data-symbol="O"] {
+    background: rgba(var(--color-o-rgb), 0.08);
+    border-color: var(--color-o);
+    box-shadow: 0 0 15px rgba(var(--color-o-rgb), 0.15);
+}
+
+/* ==========================================================================
+   BOTÕES GERAIS E CONTROLES
+   ========================================================================== */
+.primary-btn {
+    width: 100%;
+    background: var(--color-x-grad);
+    border: none;
+    border-radius: 16px;
+    padding: 16px;
+    color: var(--bg-main);
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: var(--neon-shadow-btn);
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.primary-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: 0.5s;
+}
+
+.primary-btn:hover::before {
+    left: 100%;
+}
+
+.primary-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(0, 242, 254, 0.4);
+}
+
+.primary-btn:active {
+    transform: translateY(1px);
+}
+
+.icon-btn {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    width: 44px;
+    height: 44px;
+    color: var(--text-primary);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.1rem;
+    transition: all var(--transition-normal);
+}
+
+.icon-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--color-x);
+    border-color: rgba(0, 242, 254, 0.3);
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.15);
+}
+
+/* ==========================================================================
+   TELA DE JOGO - PLACAR & TURNO
+   ========================================================================== */
+.scoreboard-container {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.score-card {
+    flex: 1;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 12px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    transition: border var(--transition-normal);
+}
+
+.score-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-align: center;
+}
+
+.score-value {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.6rem;
+}
+
+.player-x-score { border-bottom: 3px solid var(--color-x); }
+.player-o-score { border-bottom: 3px solid var(--color-o); }
+.ties-score { border-bottom: 3px solid var(--color-tie); }
+
+/* Indicador de Turno */
+.turn-indicator-bar {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 12px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+#turnText {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.turn-progress {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.turn-progress-fill {
+    height: 100%;
+    width: 50%;
+    border-radius: 2px;
+    transition: transform var(--transition-normal), background-color var(--transition-normal);
+}
+
+.turn-progress-fill.is-x {
+    background: var(--color-x);
+    box-shadow: 0 0 8px var(--color-x);
+    transform: translateX(0);
+}
+
+.turn-progress-fill.is-o {
+    background: var(--color-o);
+    box-shadow: 0 0 8px var(--color-o);
+    transform: translateX(100%);
+}
+
+/* ==========================================================================
+   TABULEIRO & CÉLULAS DO JOGO DA VELHA
+   ========================================================================== */
+.game-grid-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 28px;
+}
+
+.game-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 14px;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: transparent;
+}
+
+.cell {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 20px;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all var(--transition-normal);
+}
+
+/* Hover na Célula */
+.cell:hover:not(.x):not(.o) {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: scale(1.02) translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.cell:active:not(.x):not(.o) {
+    transform: scale(0.98);
+}
+
+/* Renderização das Peças X e O */
+.cell::before, .cell::after {
+    content: '';
+    position: absolute;
+    transition: all var(--transition-normal) cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    opacity: 0;
+    transform: scale(0);
+}
+
+/* Desenhar o X */
+.cell.x::before, .cell.x::after {
+    width: 10%;
+    height: 52%;
+    background: var(--color-x-grad);
+    border-radius: 4px;
+    opacity: 1;
+}
+
+.cell.x::before {
+    transform: rotate(45deg) scale(1);
+    box-shadow: var(--neon-shadow-x);
+}
+
+.cell.x::after {
+    transform: rotate(-45deg) scale(1);
+    box-shadow: var(--neon-shadow-x);
+}
+
+/* Desenhar o O */
+.cell.o::before {
+    width: 48%;
+    height: 48%;
+    border: 6px solid transparent;
+    border-radius: 50%;
+    opacity: 1;
+    transform: scale(1);
+    background: transparent;
+    box-shadow: var(--neon-shadow-o);
+    border-image: var(--color-o-grad) 1; /* Fallback */
+}
+
+/* O moderno com bordas reais gradientes e sombra */
+.cell.o::before {
+    width: 46%;
+    height: 46%;
+    border: 7px solid;
+    border-color: var(--color-o);
+    background: transparent;
+    border-radius: 50%;
+    box-shadow: var(--neon-shadow-o), inset var(--neon-shadow-o);
+}
+
+/* Linha de Vitória */
+.win-line {
+    position: absolute;
+    background: var(--text-primary);
+    z-index: 10;
+    border-radius: 4px;
+    transform-origin: left center;
+    width: 0;
+    height: 6px;
+    pointer-events: none;
+    transition: width var(--transition-slow) ease;
+}
+
+.win-line.active {
+    box-shadow: 0 0 15px var(--win-color, var(--color-x)), 0 0 30px var(--win-color, var(--color-x));
+    background: var(--win-color, var(--color-x));
+}
+
+/* ==========================================================================
+   BOTÕES DE AÇÃO INFERIORES
+   ========================================================================== */
+.action-buttons-container {
+    display: flex;
+    gap: 12px;
+}
+
+.sec-btn {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 14px;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all var(--transition-normal);
+}
+
+.sec-btn:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-1px);
+}
+
+.sec-btn:active {
+    transform: translateY(1px);
+}
+
+/* ==========================================================================
+   OVERLAY DE FIM DE JOGO
+   ========================================================================== */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(5, 6, 9, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    transition: opacity var(--transition-normal);
+}
+
+.overlay-content {
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    background: rgba(18, 20, 32, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    padding: 40px 32px;
+}
+
+.result-icon-container {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 24px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    font-size: 3rem;
+}
+
+.result-icon-container.is-x {
+    background: rgba(var(--color-x-rgb), 0.1);
+    color: var(--color-x);
+    border: 2px solid var(--color-x);
+    box-shadow: 0 0 20px rgba(var(--color-x-rgb), 0.3);
+}
+
+.result-icon-container.is-o {
+    background: rgba(var(--color-o-rgb), 0.1);
+    color: var(--color-o);
+    border: 2px solid var(--color-o);
+    box-shadow: 0 0 20px rgba(var(--color-o-rgb), 0.3);
+}
+
+.result-icon-container.is-tie {
+    background: rgba(var(--color-tie-rgb), 0.1);
+    color: var(--color-tie);
+    border: 2px solid var(--color-tie);
+    box-shadow: 0 0 20px rgba(var(--color-tie-rgb), 0.3);
+}
+
+.overlay-content h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.overlay-content p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 32px;
+}
+
+.overlay-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ==========================================================================
+   UTILITÁRIOS E CLASSES DE EFEITOS
+   ========================================================================== */
+.hidden {
+    display: none !important;
+}
+
+.fade-in {
+    animation: fadeIn var(--transition-normal) forwards ease-out;
+}
+
+.scale-up {
+    animation: scaleUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleUp {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Rodapé do Jogo */
+.game-footer {
+    text-align: center;
+    padding-top: 10px;
+}
+
+.game-footer p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+}
+
+/* Estilo para Responsividade em Dispositivos Muito Pequenos */
+@media (max-width: 360px) {
+    .app-container {
+        padding: 16px;
+    }
+    
+    .card {
+        padding: 20px;
+    }
+    
+    .scoreboard-container {
+        gap: 8px;
+    }
+    
+    .score-value {
+        font-size: 1.3rem;
+    }
+}
